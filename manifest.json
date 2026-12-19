@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "点击链接开新标签页",
+  "short_name": "OpenInNewTab",
+  "version": "2.3.0",
+  "description": "点网页里任意链接，都在新标签页打开并自动切换到该标签页；翻页与筛选仍在当前标签页内完成。",
+  "minimum_chrome_version": "102",
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "exclude_matches": [
+        "https://gemini.google.com/*",
+        "https://*.gemini.google.com/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_start",
+      "all_frames": true,
+      "match_about_blank": true
+    }
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
