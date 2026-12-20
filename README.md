@@ -30,6 +30,7 @@
 | **翻页类链接**（见下节） | 还停留在同一个页面，原地跳转才顺 |
 | **`t.me` / `telegram.org` 链接**（见下节） | 拦截会掐断唤起桌面客户端的流程 |
 | **Gemini 网页版（`gemini.google.com`）整站** | 会话切换、侧栏、引用跳转交给站点自己处理，不改新标签页 |
+| **Muse 网页版（`muse.ai`）整站** | 任务进度、对话切换、结果链接交给站点自己处理，不改新标签页 |
 | `Ctrl` / `⌘` / `Shift` + 点击、中键点击 | 系统习惯：后台或新窗口打开 |
 | `href="#"`、同页锚点 | 页面内滚动，不该跳新页 |
 | `javascript:`、`mailto:`、`tel:` | 非网页地址 |
@@ -71,17 +72,22 @@ if (staysInCurrentTab(hit.link, hit.url)) return;
 
 **想加别的站点**：改 `content.js` 里的 `PASSTHROUGH_HOSTS` 数组即可，子域名自动生效。
 
-## Gemini 网页版为什么整站放行
+## 哪些站点整站放行（Gemini / Muse）
 
-Gemini 网页版（`gemini.google.com`）的会话列表、侧栏、引用来源这类跳转都由它自己的前端逻辑接管，强制开新标签页会打断对话。这里按**当前页面域名**整站放行，点任何东西都和没装扩展时一样。
+| 站点 | 域名 | 为什么放行 |
+| --- | --- | --- |
+| Gemini 网页版 | `gemini.google.com` | 会话列表、侧栏、引用来源这类跳转都由它自己的前端逻辑接管，强制开新标签页会打断对话 |
+| Muse 网页版（Meta 的个人 AI 代理） | `muse.ai` | 任务进度、对话切换、结果里的链接同样由站点自己处理，强开新标签页会打断操作 |
+
+两者都按**当前页面域名**整站放行，在这些网站里点任何东西都和没装扩展时一样；从别的站点指向它们的链接仍按原规则开新标签页。
 
 两处同时生效，改的时候要一起改：
 
-- `manifest.json` → `content_scripts[0].exclude_matches`：脚本不注入 Gemini 页面（主规则）；
+- `manifest.json` → `content_scripts[0].exclude_matches`：脚本不注入这些页面（主规则）；
 - `content.js` → `EXCLUDED_PAGE_HOSTS`：运行期兜底，子域名自动生效。
 
-**想再加一个整站例外的站点**：把域名加进 `EXCLUDED_PAGE_HOSTS`，并在 `exclude_matches` 里补上 `https://域名/*` 即可。
-**想让 Gemini 恢复接管**：删掉 `exclude_matches` 里的两条，并清空 `EXCLUDED_PAGE_HOSTS`。
+**想再加一个整站例外的站点**：把域名加进 `EXCLUDED_PAGE_HOSTS`，并在 `exclude_matches` 里补上 `https://域名/*`（要覆盖子域名再加 `https://*.域名/*`）即可。
+**想让某个站点恢复接管**：从 `exclude_matches` 和 `EXCLUDED_PAGE_HOSTS` 里删掉对应域名即可。
 
 ## 原理
 
