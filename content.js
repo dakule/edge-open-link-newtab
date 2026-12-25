@@ -25,12 +25,13 @@
    * 整站不接管的页面（按当前页面的域名判断）：页面内所有点击保持原生行为。
    *
    * - Gemini 网页版（gemini.google.com）：会话切换、侧栏、引用跳转都由站点自己处理；
-   * - Muse 网页版（muse.ai，Meta 的个人 AI 代理）：任务进度、对话切换、结果里的链接同样交给站点自己处理。
+   * - Muse 网页版（muse.ai，Meta 的个人 AI 代理）：任务进度、对话切换、结果里的链接同样交给站点自己处理；
+   * - OpenBT（openbt.cc）：站内跳转由站点自己处理，强开新标签页会打断操作。
    * 统一改成新标签页会打断操作，所以这里放行。
    * manifest.json 的 exclude_matches 已经让脚本不注入这些页面，
    * 这段运行期判断只是兜底（例如清单未更新或旧脚本残留时）。
    */
-  const EXCLUDED_PAGE_HOSTS = ['gemini.google.com', 'muse.ai'];
+  const EXCLUDED_PAGE_HOSTS = ['gemini.google.com', 'muse.ai', 'openbt.cc'];
 
   const pageHost = location.hostname.toLowerCase();
   if (EXCLUDED_PAGE_HOSTS.some((h) => pageHost === h || pageHost.endsWith('.' + h))) {
