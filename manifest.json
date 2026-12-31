@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "点击链接开新标签页",
   "short_name": "OpenInNewTab",
-  "version": "2.5.0",
+  "version": "2.6.0",
   "description": "点网页里任意链接，都在新标签页打开并自动切换到该标签页；翻页与筛选仍在当前标签页内完成。",
   "minimum_chrome_version": "102",
   "background": {
@@ -17,7 +17,9 @@
         "https://muse.ai/*",
         "https://*.muse.ai/*",
         "https://openbt.cc/*",
-        "https://*.openbt.cc/*"
+        "https://*.openbt.cc/*",
+        "https://fanqienovel.com/*",
+        "https://*.fanqienovel.com/*"
       ],
       "js": ["content.js"],
       "run_at": "document_start",
